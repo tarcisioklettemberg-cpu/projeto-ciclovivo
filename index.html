@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CicloVivo transforma resíduos em oportunidades para um futuro mais sustentável.">
+  <title>CicloVivo | Sustentabilidade que transforma</title>
+  <style>
+    :root {
+      --green: #176b4b;
+      --green-dark: #104b37;
+      --lime: #d8f36a;
+      --cream: #f7f8f1;
+      --ink: #18352b;
+      --muted: #63756c;
+      --white: #fff;
+      --shadow: 0 18px 50px rgba(20, 65, 46, .10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(247,248,241,.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(23,107,75,.10); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 850; font-size: 1.25rem; letter-spacing: -.7px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px 13px 13px 4px; background: var(--green); color: var(--lime); font-size: 1.35rem; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #456256; font-size: .94rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: 13px 21px; background: var(--green); color: white; font-weight: 750; cursor: pointer; transition: transform .2s, background .2s; }
+    .nav-cta:hover, .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--green); font-size: 1.7rem; cursor: pointer; }
+    .hero { padding: 82px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); background: #e9f2df; padding: 7px 13px; border-radius: 99px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 22px 0 20px; font-size: clamp(2.7rem, 6vw, 5.15rem); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 540px; color: var(--muted); font-size: 1.1rem; margin-bottom: 30px; }
+    .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .text-link { color: var(--green); font-weight: 750; }
+    .hero-art { position: relative; min-height: 420px; display: grid; place-items: center; }
+    .art-circle { width: min(390px, 90%); aspect-ratio: 1; border-radius: 48% 52% 45% 55% / 50% 43% 57% 50%; background: #dcebbd; position: relative; display: grid; place-items: center; transform: rotate(-8deg); }
+    .art-circle::before { content: ""; position: absolute; inset: 28px; border: 1px solid rgba(23,107,75,.25); border-radius: inherit; }
+    .leaf { font-size: clamp(8rem, 18vw, 13rem); transform: rotate(8deg); filter: drop-shadow(0 18px 12px rgba(16,75,55,.13)); }
+    .float-card { position: absolute; background: white; padding: 15px 18px; border-radius: 18px; box-shadow: var(--shadow); font-size: .88rem; font-weight: 750; }
+    .float-card small { display: block; color: var(--muted); font-weight: 550; }
+    .float-one { left: 0; top: 18%; }
+    .float-two { right: 0; bottom: 13%; }
+    .section { padding: 88px 0; }
+    .section-white { background: white; }
+    .section-heading { max-width: 660px; margin-bottom: 42px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.05em; line-height: 1.08; margin: 13px 0; }
+    .section-heading p { color: var(--muted); font-size: 1.04rem; }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .info-panel { padding: 32px; border-radius: 26px; background: #f0f2e9; }
+    .info-panel.solution { background: var(--green); color: white; }
+    .panel-icon { font-size: 2rem; margin-bottom: 18px; }
+    .info-panel h3 { font-size: 1.45rem; margin-bottom: 10px; }
+    .info-panel p { color: var(--muted); }
+    .info-panel.solution p { color: rgba(255,255,255,.78); }
+    .tagline { display: inline-block; margin-top: 22px; padding: 7px 12px; border-radius: 99px; background: rgba(216,243,106,.18); color: var(--lime); font-size: .82rem; font-weight: 750; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: white; border: 1px solid #e9eee6; border-radius: 24px; padding: 28px; box-shadow: 0 8px 28px rgba(20,65,46,.04); transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .card-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 17px; background: #edf4df; font-size: 1.6rem; margin-bottom: 22px; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 9px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+    .audience { background: #e8f0dc; border-radius: 28px; padding: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; }
+    .audience h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.05; margin: 12px 0; }
+    .audience p { color: #52685c; }
+    .audience-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .audience-list span { background: rgba(255,255,255,.75); border-radius: 14px; padding: 15px; font-weight: 700; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: start; }
+    .contact-copy h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.05em; margin: 14px 0; }
+    .contact-copy p { color: var(--muted); }
+    .contact-detail { margin-top: 25px; color: var(--green); font-weight: 750; }
+    form { background: white; padding: 30px; border-radius: 24px; box-shadow: var(--shadow); }
+    .field { margin-bottom: 18px; }
+    label { display: block; font-weight: 750; font-size: .9rem; margin-bottom: 7px; }
+    input { width: 100%; border: 1px solid #dce5dc; background: #fbfcf9; border-radius: 12px; padding: 14px 15px; outline: none; color: var(--ink); }
+    input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(23,107,75,.1); }
+    form .button { width: 100%; }
+    #form-message { min-height: 24px; margin-top: 13px; font-size: .9rem; font-weight: 700; }
+    footer { background: #103e2e; color: white; padding: 30px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    footer .brand-mark { background: var(--lime); color: var(--green-dark); }
+    .footer-note { color: rgba(255,255,255,.65); font-size: .88rem; }
+    .socials { display: flex; gap: 18px; color: #d8f36a; font-weight: 650; font-size: .9rem; }
+    @media (max-width: 800px) {
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 58px; }
+      .hero-art { min-height: 350px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .audience { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 22px 24px; background: var(--cream); flex-direction: column; align-items: flex-start; gap: 17px; border-bottom: 1px solid #e2e9df; }
+      .nav-links.open { display: flex; }
+      .problem-grid, .cards { grid-template-columns: 1fr; }
+      .section { padding: 65px 0; }
+      .info-panel, .audience, form { padding: 24px; }
+      .audience-list { grid-template-columns: 1fr; }
+      .hero-art { min-height: 300px; }
+      .float-card { font-size: .78rem; padding: 11px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="Menu principal">
+      <a class="brand" href="#inicio" aria-label="CicloVivo - página inicial"><span class="brand-mark">↗</span> cicloVivo</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#solucao">Solução</a>
+        <a href="#servicos">Benefícios</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a class="nav-cta" href="#contato">Faça parte <span aria-hidden="true"> ↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">♻ Um futuro que se renova</span>
+          <h1>O futuro não se joga fora. <span>Se transforma.</span></h1>
+          <p class="hero-copy">A CicloVivo conecta pessoas, empresas e cooperativas para dar um destino inteligente aos resíduos e transformar sustentabilidade em atitude diária.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contato">Comece a transformar ↗</a>
+            <a class="text-link" href="#sobre">Conheça nossa missão ↓</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Desenho de uma folha que representa a sustentabilidade">
+          <div class="art-circle"><span class="leaf">🌱</span></div>
+          <div class="float-card float-one">+ impacto positivo<small>cada atitude conta</small></div>
+          <div class="float-card float-two">♻ Economia circular<small>menos desperdício</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="sobre">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">O desafio e a mudança</span>
+          <h2>Resíduos não precisam ser o fim da linha.</h2>
+          <p>Materiais recicláveis ainda são descartados de forma incorreta todos os dias. A falta de informação e de conexão entre quem descarta e quem reaproveita dificulta a reciclagem.</p>
+        </div>
+        <div class="problem-grid" id="solucao">
+          <article class="info-panel">
+            <div class="panel-icon">🗑️</div>
+            <h3>O problema</h3>
+            <p>Famílias e empresas muitas vezes não sabem como separar seus resíduos ou onde entregá-los. Como resultado, materiais que poderiam voltar à cadeia produtiva acabam em aterros e no meio ambiente.</p>
+          </article>
+          <article class="info-panel solution">
+            <div class="panel-icon">🌎</div>
+            <h3>Nossa solução</h3>
+            <p>A CicloVivo oferece uma plataforma simples para orientar a separação, localizar pontos de coleta e aproximar geradores de resíduos de cooperativas e iniciativas de reciclagem.</p>
+            <span class="tagline">Do descarte ao recomeço.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Como fazemos acontecer</span>
+          <h2>Pequenas ações. Grandes transformações.</h2>
+          <p>Nossos recursos tornam a sustentabilidade mais acessível, prática e colaborativa.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">📍</div>
+            <h3>Mapa de coleta</h3>
+            <p>Encontre pontos de coleta seletiva e cooperativas próximos de você, com informações para realizar o descarte correto.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📚</div>
+            <h3>Educação ambiental</h3>
+            <p>Aprenda a separar papel, plástico, vidro e metal com dicas rápidas e conteúdos fáceis de colocar em prática.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🤝</div>
+            <h3>Rede de parceiros</h3>
+            <p>Conectamos empresas, cidadãos e cooperativas para fortalecer a reciclagem e a economia local.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="audience">
+          <div>
+            <span class="eyebrow">Quem faz parte</span>
+            <h2>Uma rede feita para todo mundo.</h2>
+            <p>Nosso público-alvo inclui pessoas que querem consumir com consciência, organizações que buscam reduzir seu impacto ambiental e cooperativas que dão nova vida aos materiais.</p>
+          </div>
+          <div class="audience-list">
+            <span>🏡 Pessoas e famílias</span>
+            <span>🏢 Pequenas e médias empresas</span>
+            <span>♻ Cooperativas de reciclagem</span>
+            <span>🏫 Escolas e comunidades</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Vamos conversar?</span>
+          <h2>O próximo passo começa com você.</h2>
+          <p>Quer levar a CicloVivo para sua comunidade, empresa ou escola? Deixe seus dados e nossa equipe fictícia entrará em contato.</p>
+          <div class="contact-detail">✉ contato@ciclovivo.com.br</div>
+        </div>
+        <form id="contact-form">
+          <div class="field">
+            <label for="name">Seu nome</label>
+            <input type="text" id="name" name="name" placeholder="Digite seu nome" required minlength="2">
+          </div>
+          <div class="field">
+            <label for="email">Seu e-mail</label>
+            <input type="email" id="email" name="email" placeholder="seunome@exemplo.com" required>
+          </div>
+          <button class="button" type="submit">Enviar mensagem ↗</button>
+          <p id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark">↗</span> cicloVivo</a>
+      <p class="footer-note">© <span id="year"></span> CicloVivo. Todos os direitos reservados.</p>
+      <div class="socials"><a href="#contato">Instagram</a><a href="#contato">LinkedIn</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contact-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('form-message');
+
+      if (name.length < 2) {
+        message.textContent = 'Por favor, informe um nome com pelo menos 2 caracteres.';
+        message.style.color = '#b42318';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.textContent = 'Digite um endereço de e-mail válido.';
+        message.style.color = '#b42318';
+        return;
+      }
+
+      message.textContent = `Obrigado, ${name}! Sua mensagem foi validada. (Esta é uma demonstração: a mensagem não foi enviada de verdade.)`;
+      message.style.color = '#176b4b';
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
